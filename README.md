@@ -6,6 +6,7 @@
 |  |
 | ------- |
 | [0523-continuous-subarray-sum](https://github.com/Tanushreey841/leetcode_premium/tree/master/0523-continuous-subarray-sum) |
+| [0704-binary-search](https://github.com/Tanushreey841/leetcode_premium/tree/master/0704-binary-search) |
 ## Hash Table
 |  |
 | ------- |
@@ -22,4 +23,8 @@
 |  |
 | ------- |
 | [0523-continuous-subarray-sum](https://github.com/Tanushreey841/leetcode_premium/tree/master/0523-continuous-subarray-sum) |
+## Binary Search
+|  |
+| ------- |
+| [0704-binary-search](https://github.com/Tanushreey841/leetcode_premium/tree/master/0704-binary-search) |
 <!---LeetCode Topics End-->
