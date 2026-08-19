@@ -11,6 +11,7 @@ public class FindLengthOfAStringWithoutUsingLength {
                     index++;
                }
           }
+          // System.out.println();
           
      }
      catch (StringIndexOutOfBoundsException e)
