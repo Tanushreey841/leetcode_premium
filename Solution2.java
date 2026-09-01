@@ -1,59 +1,62 @@
 import java.util.HashMap;
 
 public class Solution2 {
-    public boolean solu(String str, String k) {
+    public static void Sol(String str,String k) {
         int count = k.length();
-        char arr[] = k.toCharArray();
-        char arr1[] = str.toCharArray();
+        char arr[] = str.toCharArray();
+        char arr1[] = k.toCharArray();
+
+        int minLength = Integer.MAX_VALUE;
         int length = 0;
         int j = 0;
         HashMap<Character, Integer> map = new HashMap<>();
-        for (int i = 0; i < arr.length; i++) {
-            map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
-        }
-
         for (int i = 0; i < arr1.length; i++) {
-            if (map.containsKey(arr1[i])) {
-                if (map.get(arr1[i]) > 0) {
+            map.put(arr1[i], map.getOrDefault(arr1[i], 0) + 1);
+        }
+        int start = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            if (map.containsKey(arr[i])) {
+                if (map.get(arr[i]) > 0) {
                     count--;
                 }
-                map.put(arr1[i], map.get(arr1[i]) + 1);
-
+                map.put(arr[i], map.get(arr[i]) - 1);
             }
 
-            while (i - j + 1 > k.length()) {
-                System.out.println("length is " + (i - j + 1));
-                System.out.println("j is " + j);
-                if (map.containsKey(arr1[j])) {
-                    map.put(arr1[j], map.get(arr1[j]) + 1);
-                    count++;
-                    // AIDBAOOO
+            while (count == 0) {
+                length = i - j + 1;
+                if (length < minLength) {
+                    minLength = length;
+                    start = j;
+                }
+
+                if (map.containsKey(arr[j])) {
+                    map.put(arr[j], map.getOrDefault(arr[j], 0) + 1);
+                    // count++;
+                    if (map.get(arr[j]) > 0) {
+                        count++;
+                    }
+
                 }
                 j++;
-                System.out.println("j is " + j);
 
+                String ans = str.substring(start, i+1);
+            System.out.println("ans is " + ans);
             }
+
            
-            if (count == 0) {
-                return true;
-            }
 
+            // ADOBECODEBANC
+            // String ans = str.substring(start, i+1);
+            // System.out.println("ans is " + ans);
         }
-
-        return false;
 
     }
 
     public static void main(String[] args) {
-        Solution2 s = new Solution2();
-        String str = "EIDBAOOO";
-        String k = "AB";
-        boolean ans = s.solu(str, k);
-        if (ans == true) {
-            System.out.println("permutation is found");
-        } else {
-            System.out.println("permutation is not found");
+        String str = "ADOBECODEBANCAB";
+        String k = "ABC";
+        Sol(str,k);
 
-        }
     }
 }
